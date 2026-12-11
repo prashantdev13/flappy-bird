@@ -1,4 +1,4 @@
-﻿const canvas = document.getElementById("game");
+const canvas = document.getElementById("game");
 const ctx = canvas.getContext("2d");
 
 const scoreEl = document.getElementById("score");
@@ -323,8 +323,8 @@ function drawOverlay() {
 
     ctx.fillStyle = "#ffffff";
     ctx.font = "bold 13px 'JetBrains Mono', monospace";
-    ctx.strokeText("Click or press Space to start", canvas.width / 2, 285);
-    ctx.fillText("Click or press Space to start", canvas.width / 2, 285);
+    ctx.strokeText("Tap to start", canvas.width / 2, 285);
+    ctx.fillText("Tap to start", canvas.width / 2, 285);
   } else if (state === "gameover") {
     ctx.fillStyle = "rgba(9, 13, 22, 0.68)";
     ctx.fillRect(0, 0, canvas.width, PLAY_HEIGHT);
@@ -340,7 +340,7 @@ function drawOverlay() {
 
     ctx.fillStyle = "#fde047";
     ctx.font = "13px 'JetBrains Mono', monospace";
-    ctx.fillText("Click or press Space to restart", canvas.width / 2, 248);
+    ctx.fillText("Tap to restart", canvas.width / 2, 248);
   }
 }
 
