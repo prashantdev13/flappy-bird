@@ -1,4 +1,4 @@
-const canvas = document.getElementById("game");
+﻿const canvas = document.getElementById("game");
 const ctx = canvas.getContext("2d");
 
 const scoreEl = document.getElementById("score");
@@ -241,67 +241,67 @@ function drawBird() {
   ctx.translate(bird.x, bird.y);
   ctx.rotate(bird.rotation);
 
+  const wag = Math.sin(bird.wingPhase) * 3.5;
+
+  // Tail (moves with flap phase)
   ctx.strokeStyle = "#111827";
-  ctx.lineWidth = 2.6;
-
-  // Classic chubby bird body
-  const grad = ctx.createLinearGradient(0, -18, 0, 18);
-  grad.addColorStop(0, "#fef08a");
-  grad.addColorStop(0.55, "#facc15");
-  grad.addColorStop(1, "#eab308");
-
-  ctx.fillStyle = grad;
+  ctx.lineWidth = 2.5;
+  ctx.fillStyle = "#1f7a4c";
   ctx.beginPath();
-  ctx.ellipse(0, 0, 19, 15.5, 0, 0, Math.PI * 2);
+  ctx.moveTo(-12, 1);
+  ctx.lineTo(-27, -2 + wag);
+  ctx.lineTo(-25, 5 + wag);
+  ctx.lineTo(-12, 6);
+  ctx.closePath();
   ctx.fill();
   ctx.stroke();
 
-  // Big signature Flappy Bird eye
+  // Crocodile body
+  const bodyGrad = ctx.createLinearGradient(0, -14, 0, 14);
+  bodyGrad.addColorStop(0, "#34b36d");
+  bodyGrad.addColorStop(1, "#18663f");
+  ctx.fillStyle = bodyGrad;
+  ctx.beginPath();
+  ctx.ellipse(-2, 1, 18, 11, 0, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.stroke();
+
+  // Snout / jaw
+  ctx.fillStyle = "#2ea062";
+  ctx.beginPath();
+  ctx.roundRect(6, -5, 19, 9, 4);
+  ctx.fill();
+  ctx.stroke();
+
+  // White teeth
   ctx.fillStyle = "#ffffff";
+  ctx.fillRect(12, 2, 2.5, 3);
+  ctx.fillRect(17, 2, 2.5, 3);
+
+  // Back ridges / scales
+  ctx.fillStyle = "#145332";
   ctx.beginPath();
-  ctx.ellipse(7.5, -5.5, 7.2, 8.2, 0, 0, Math.PI * 2);
+  ctx.moveTo(-12, -8); ctx.lineTo(-9, -13); ctx.lineTo(-6, -8);
+  ctx.moveTo(-4, -9);  ctx.lineTo(-1, -14); ctx.lineTo(2, -9);
+  ctx.moveTo(4, -9);   ctx.lineTo(7, -13);  ctx.lineTo(10, -8);
+  ctx.fill();
+
+  // Eye
+  ctx.fillStyle = "#fde047";
+  ctx.beginPath();
+  ctx.arc(11, -6, 3.8, 0, Math.PI * 2);
   ctx.fill();
   ctx.stroke();
 
-  // Pupil
   ctx.fillStyle = "#111827";
   ctx.beginPath();
-  ctx.arc(10.5, -5, 2.8, 0, Math.PI * 2);
+  ctx.arc(12, -6, 1.6, 0, Math.PI * 2);
   ctx.fill();
 
-  // Eye shine
-  ctx.fillStyle = "#ffffff";
+  // Little leg flap
+  ctx.fillStyle = "#2ea062";
   ctx.beginPath();
-  ctx.arc(11.4, -6.5, 1.1, 0, Math.PI * 2);
-  ctx.fill();
-
-  // Top beak
-  ctx.fillStyle = "#fb923c";
-  ctx.beginPath();
-  ctx.moveTo(11, 1);
-  ctx.lineTo(25, 3);
-  ctx.lineTo(25, 7);
-  ctx.lineTo(11, 7);
-  ctx.closePath();
-  ctx.fill();
-  ctx.stroke();
-
-  // Bottom beak
-  ctx.fillStyle = "#ea580c";
-  ctx.beginPath();
-  ctx.moveTo(11, 7);
-  ctx.lineTo(23, 7);
-  ctx.lineTo(22, 11.5);
-  ctx.lineTo(11, 11.5);
-  ctx.closePath();
-  ctx.fill();
-  ctx.stroke();
-
-  // Flapping wing
-  const wingY = Math.sin(bird.wingPhase) * 4.5;
-  ctx.fillStyle = "#fef9c3";
-  ctx.beginPath();
-  ctx.ellipse(-5.5, 2 + wingY * 0.45, 9.5, 6.2, -0.15, 0, Math.PI * 2);
+  ctx.ellipse(-3, 5 + wag * 0.4, 7, 4.5, -0.2, 0, Math.PI * 2);
   ctx.fill();
   ctx.stroke();
 
@@ -362,3 +362,4 @@ window.addEventListener("keydown", (e) => {
 });
 
 loop();
+
