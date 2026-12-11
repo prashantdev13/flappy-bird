@@ -25,19 +25,77 @@
 
   <script src="script.js"></script>
 <div id="dev-credit" style="position:fixed;bottom:10px;left:50%;transform:translateX(-50%);font-size:12px;opacity:0.85;pointer-events:none;z-index:20;text-align:center;">Developed by Prashant dev studio</div>
-<script id="croc-twist-script">
-window.addEventListener("load", function () {
-  const crocSrc = "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20120%2064%22%3E%3Cpath%20d%3D%22M10%2038c14-14%2038-18%2068-14l26%204c5%201%208%204%208%208%200%205-5%208-12%208H74c-6%206-14%2010-26%2010-18%200-32-6-38-16z%22%20fill%3D%22%232e8b57%22%2F%3E%3Cpath%20d%3D%22M74%2028h30c4%200%207%202%207%205H74z%22%20fill%3D%22%233cb371%22%2F%3E%3Ccircle%20cx%3D%2282%22%20cy%3D%2222%22%20r%3D%224%22%20fill%3D%22%23ffd700%22%2F%3E%3Ccircle%20cx%3D%2283%22%20cy%3D%2222%22%20r%3D%221.8%22%20fill%3D%22%23111%22%2F%3E%3Cpath%20d%3D%22M24%2034l6%206M38%2032l6%206M52%2031l6%206%22%20stroke%3D%22%231b5e20%22%20stroke-width%3D%222.5%22%20stroke-linecap%3D%22round%22%2F%3E%3Cpath%20d%3D%22M84%2033l4%203%204-3%204%203%204-3%22%20stroke%3D%22%23fff%22%20stroke-width%3D%222%22%20fill%3D%22none%22%2F%3E%3C%2Fsvg%3E";
-  document.querySelectorAll("img").forEach(function (img) {
-    const s = (img.src + " " + img.alt).toLowerCase();
-    if (s.includes("bird") || s.includes("player") || s.includes("flappy") || (img.width > 0 && img.width <= 90)) {
-      img.src = crocSrc;
+<script id="croc-canvas-script">
+(function () {
+  window.addEventListener("load", function () {
+    const credit = document.getElementById("dev-credit");
+    if (credit) {
+      credit.style.bottom = "4px";
+      credit.style.fontSize = "11px";
     }
-  });
-}, { once: true });
+
+    const canvas = document.querySelector("canvas");
+    if (!canvas || !canvas.getContext) return;
+    const ctx = canvas.getContext("2d");
+    if (!ctx) return;
+
+    const origDrawImage = ctx.drawImage.bind(ctx);
+    ctx.drawImage = function (img, ...args) {
+      try {
+        const w = args.length >= 4 ? args[2] : (img && img.width) || 0;
+        const h = args.length >= 4 ? args[3] : (img && img.height) || 0;
+        const x = args.length >= 2 ? args[0] : 0;
+        const y = args.length >= 2 ? args[1] : 0;
+
+        const isSmallSprite = w > 12 && w <= 110 && h > 12 && h <= 110;
+        const notFullBg = w < canvas.width * 0.8 && h < canvas.height * 0.8;
+
+        if (isSmallSprite && notFullBg && x < canvas.width * 0.65) {
+          ctx.save();
+          ctx.translate(x + w / 2, y + h / 2);
+          const scale = Math.min(w / 56, h / 34);
+          ctx.scale(scale, scale);
+
+          ctx.fillStyle = "#2e8b57";
+          ctx.beginPath();
+          ctx.ellipse(-4, 2, 20, 10, 0, 0, Math.PI * 2);
+          ctx.fill();
+
+          ctx.fillStyle = "#3cb371";
+          ctx.beginPath();
+          ctx.roundRect(6, -3, 22, 8, 4);
+          ctx.fill();
+
+          ctx.fillStyle = "#ffd700";
+          ctx.beginPath();
+          ctx.arc(14, -5, 3.2, 0, Math.PI * 2);
+          ctx.fill();
+
+          ctx.fillStyle = "#111";
+          ctx.beginPath();
+          ctx.arc(14.8, -5, 1.4, 0, Math.PI * 2);
+          ctx.fill();
+
+          ctx.strokeStyle = "#1b5e20";
+          ctx.lineWidth = 2;
+          ctx.beginPath();
+          ctx.moveTo(-12, -5); ctx.lineTo(-10, -9);
+          ctx.moveTo(-4, -6);  ctx.lineTo(-2, -10);
+          ctx.moveTo(4, -6);   ctx.lineTo(6, -10);
+          ctx.stroke();
+
+          ctx.restore();
+          return;
+        }
+      } catch (e) {}
+      return origDrawImage(img, ...args);
+    };
+  }, { once: true });
+})();
 </script>
 </body>
 </html>
+
 
 
 
