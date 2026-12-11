@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Flappy Bird</string>
+    <string name="title_activity_main">Flappy Bird</string>
+    <string name="package_name">com.prashantdev13.flappybird</string>
+    <string name="custom_url_scheme">com.prashantdev13.flappybird</string>
+</resources>

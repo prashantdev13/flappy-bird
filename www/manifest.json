@@ -1,0 +1,9 @@
+﻿{
+  "name": "Flappy Bird",
+  "short_name": "Flappy Bird",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#09080d",
+  "theme_color": "#09080d",
+  "orientation": "portrait"
+}
